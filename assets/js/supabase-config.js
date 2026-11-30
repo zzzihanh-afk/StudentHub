@@ -16,8 +16,8 @@
 (function (global) {
   'use strict';
 
-  var SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
-  var SUPABASE_PUBLISHABLE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
+  var SUPABASE_URL = 'https://dhreqzzbmwfsxgbrggcw.supabase.co';
+  var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_oQPXNVoyvmTKa801p79crw_-YNangp1';
 
   var _client = null;
 

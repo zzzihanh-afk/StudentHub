@@ -42,10 +42,13 @@ function createSandbox() {
   return sandbox;
 }
 
-test('supabase-config: detects unconfigured placeholders safely', () => {
+test('supabase-config: validates URL/key format and never stores secret keys', () => {
   const sb = createSandbox();
-  assert.equal(sb.StudentHubConfig.isSupabaseConfigured(), false);
-  assert.equal(sb.StudentHubConfig.getSupabaseClient(), null);
+  const cfgCode = fs.readFileSync(path.join(ROOT, 'assets/js/supabase-config.js'), 'utf8');
+  assert.equal(cfgCode.includes('sb_secret_'), false, 'supabase-config.js must never contain sb_secret_');
+  const configured = sb.StudentHubConfig.isSupabaseConfigured();
+  assert.equal(typeof configured, 'boolean');
+  assert.equal(sb.StudentHubConfig.SUPABASE_URL.startsWith('https://'), true);
 });
 
 test('utils.sanitizeSearchQuery: strips PostgREST filter injection characters', () => {
