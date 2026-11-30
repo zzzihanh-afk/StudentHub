@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>StudentHub — Manage Students. Simplify Education.</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="login-page">
+  <main class="login-card" aria-live="polite">
+    <div class="login-brand">
+      <img src="assets/images/logo.png" alt="StudentHub Logo">
+      <p class="login-subtitle">Manage Students. Simplify Education.</p>
+    </div>
+
+    <div id="entry-status" class="alert alert-info">
+      <span class="spinner spinner-sm" aria-hidden="true"></span>
+      <span>Checking administrator session...</span>
+    </div>
+
+    <div id="entry-fallback" class="hidden">
+      <a href="login.html" class="btn btn-primary" style="width: 100%;">Go to Admin Login</a>
+    </div>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="assets/js/supabase-config.js"></script>
+  <script defer src="assets/js/utils.js"></script>
+  <script defer src="assets/js/auth.js"></script>
+  <script defer src="assets/js/index.js"></script>
+</body>
+</html>

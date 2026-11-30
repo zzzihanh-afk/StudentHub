@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Settings — StudentHub</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-pending" data-page="settings">
+  <div class="auth-gate-loader" role="status" aria-live="polite">
+    <div class="spinner"></div>
+    <p style="margin: 0; color: #475569; font-weight: 600;">Verifying administrator access...</p>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo-mark">
+          <img src="assets/images/logo.png" alt="StudentHub">
+        </div>
+        <div class="sidebar-brand-text">
+          <h1>StudentHub</h1>
+          <p>Manage Students.<br>Simplify Education.</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="students.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>All Students</span>
+        </a>
+        <a href="add-student.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span>Add Student</span>
+        </a>
+        <a href="departments.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path></svg>
+          <span>Departments</span>
+        </a>
+        <a href="settings.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </a>
+        <button type="button" id="sidebar-logout-btn" class="nav-link nav-link-logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Logout</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <div id="sidebar-avatar" class="user-avatar">A</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-greeting">Welcome back,</div>
+            <div id="sidebar-admin-name" class="sidebar-user-name">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <form id="topbar-search-form" class="topbar-search" role="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="topbar-search-input" placeholder="Search students by name or ID..." aria-label="Search students by name or ID">
+          </form>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="profile-menu-btn" class="profile-chip" aria-haspopup="true" aria-expanded="false">
+            <span id="topbar-avatar" class="user-avatar" style="width: 30px; height: 30px; font-size: 0.78rem;">A</span>
+            <span id="topbar-admin-name" class="profile-chip-name">Admin</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+
+          <div id="profile-dropdown" class="dropdown-menu hidden" role="menu">
+            <div id="profile-dropdown-email" class="dropdown-header" style="font-weight: 500; color: #64748b;">admin@studenthub</div>
+            <a href="settings.html" class="dropdown-item" role="menuitem">Account Settings</a>
+            <button type="button" id="topbar-logout-btn" class="dropdown-item" style="color: #dc2626;" role="menuitem">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-title-group">
+            <div class="page-title-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </div>
+            <div>
+              <h2 class="page-title">Settings</h2>
+              <p class="page-subtitle">Manage your administrator profile, password, and session</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- Administrator Profile -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Administrator Profile</h3>
+              <span id="settings-role-badge" class="badge badge-blue">Admin</span>
+            </div>
+            <div class="card-body">
+              <div id="profile-feedback" class="alert hidden" role="alert"></div>
+              <form id="profile-form" novalidate>
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label class="form-label" for="settings-email">Email Address</label>
+                  <input type="email" id="settings-email" class="form-control" disabled>
+                  <span class="form-hint">Managed via Supabase Authentication</span>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label class="form-label" for="settings-full-name">Display Name <span class="required">*</span></label>
+                  <input type="text" id="settings-full-name" class="form-control" maxlength="120" required>
+                  <span id="err-settings-name" class="field-error"></span>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 18px;">
+                  <label class="form-label">Account Created</label>
+                  <div id="settings-created-at" style="font-size: 0.92rem; color: #475569;">—</div>
+                </div>
+
+                <button type="submit" id="save-profile-btn" class="btn btn-primary">Update Profile</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Change Password -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Change Password</h3>
+            </div>
+            <div class="card-body">
+              <div id="password-feedback" class="alert hidden" role="alert"></div>
+              <form id="password-form" novalidate>
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label class="form-label" for="new-password">New Password <span class="required">*</span></label>
+                  <input type="password" id="new-password" class="form-control" placeholder="Minimum 8 characters" autocomplete="new-password" required>
+                  <span class="form-hint">Use at least 8 characters including uppercase, lowercase, and a number.</span>
+                  <span id="err-new-password" class="field-error"></span>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 18px;">
+                  <label class="form-label" for="confirm-password">Confirm New Password <span class="required">*</span></label>
+                  <input type="password" id="confirm-password" class="form-control" placeholder="Re-enter new password" autocomplete="new-password" required>
+                  <span id="err-confirm-password" class="field-error"></span>
+                </div>
+
+                <button type="submit" id="change-password-btn" class="btn btn-primary">Update Password</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Website Information -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Website Information</h3>
+              <span id="supabase-conn-badge" class="badge badge-active">Connected</span>
+            </div>
+            <div class="card-body">
+              <div class="detail-grid">
+                <div class="detail-item">
+                  <label>Application Name</label>
+                  <span>StudentHub</span>
+                </div>
+                <div class="detail-item">
+                  <label>Version</label>
+                  <span>1.0.0</span>
+                </div>
+                <div class="detail-item full-width">
+                  <label>Tagline</label>
+                  <span>Manage Students. Simplify Education.</span>
+                </div>
+                <div class="detail-item full-width">
+                  <label>Database &amp; Auth Backend</label>
+                  <span>Supabase Free Tier (PostgreSQL + RLS + Supabase Auth)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Session & Logout -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Session Management</h3>
+            </div>
+            <div class="card-body">
+              <p style="margin: 0 0 16px; color: #475569; font-size: 0.92rem;">
+                Signing out terminates your local Supabase session token and immediately redirects to the administrator login screen.
+              </p>
+              <button type="button" id="settings-logout-btn" class="btn btn-danger">Logout of StudentHub</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="assets/js/supabase-config.js"></script>
+  <script defer src="assets/js/utils.js"></script>
+  <script defer src="assets/js/auth.js"></script>
+  <script defer src="assets/js/settings.js"></script>
+</body>
+</html>
